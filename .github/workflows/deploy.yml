@@ -2,6 +2,7 @@ name: deploy
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 concurrency:
   group: deploy
   cancel-in-progress: false
@@ -16,11 +17,11 @@ jobs:
       - run: npm ci
       - run: npx aula-cloud deploy
         env:
-          APP_URL: ${{ secrets.APP_URL }}
-          MEDIA_URL: ${{ secrets.MEDIA_URL }}
-          OIDC_ISSUER: ${{ secrets.OIDC_ISSUER }}
-          OIDC_CLIENT_ID: ${{ secrets.OIDC_CLIENT_ID }}
-          AULA_LANGUAGE: ${{ secrets.AULA_LANGUAGE }}
+          APP_URL: https://videos.lucasavila.com
+          MEDIA_URL: https://videos-media.lucasavila.com
+          OIDC_ISSUER: https://uvva.cloudflareaccess.com/cdn-cgi/access/sso/oidc/c184aa5ebc8f5e3667774ae2f59cb9a6a7ba5baad7eaddd4be98ea2c200c02f6
+          OIDC_CLIENT_ID: c184aa5ebc8f5e3667774ae2f59cb9a6a7ba5baad7eaddd4be98ea2c200c02f6
+          AULA_LANGUAGE: en
+          CLOUDFLARE_ACCOUNT_ID: 4a0e52c12656d1f05813cd6e272d791b
           UPLOAD_SECRET: ${{ secrets.UPLOAD_SECRET }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
