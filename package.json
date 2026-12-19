@@ -2,6 +2,6 @@
   "name": "aula-cloud-consumer-example",
   "private": true,
   "dependencies": {
-    "@beff/aula-cloud": "^0.36.2"
+    "@beff/aula-cloud": "^0.36.3"
   }
 }
