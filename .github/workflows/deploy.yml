@@ -1,3 +1,5 @@
+# Deploys each push to main. The Worker keeps its secrets (UPLOAD_SECRET, OIDC_CLIENT_SECRET)
+# between deploys.
 name: deploy
 on:
   push:
@@ -15,13 +17,7 @@ jobs:
         with:
           node-version: 26
       - run: npm ci
-      - run: npx aula-cloud deploy
+      - run: npx wrangler deploy
         env:
-          APP_URL: https://videos.lucasavila.com
-          MEDIA_URL: https://videos-media.lucasavila.com
-          OIDC_ISSUER: https://uvva.cloudflareaccess.com/cdn-cgi/access/sso/oidc/c184aa5ebc8f5e3667774ae2f59cb9a6a7ba5baad7eaddd4be98ea2c200c02f6
-          OIDC_CLIENT_ID: c184aa5ebc8f5e3667774ae2f59cb9a6a7ba5baad7eaddd4be98ea2c200c02f6
-          AULA_LANGUAGE: en
           CLOUDFLARE_ACCOUNT_ID: 4a0e52c12656d1f05813cd6e272d791b
-          UPLOAD_SECRET: ${{ secrets.UPLOAD_SECRET }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
