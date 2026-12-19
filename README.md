@@ -23,4 +23,4 @@ The pages of the app (the front page, the repositories, the branches) need sign-
 
 ## Operate it
 
-Read [OPERATING.md](https://github.com/lucasavila00/aula/blob/main/packages/aula-cloud/OPERATING.md) and [testing-cf.md](https://github.com/lucasavila00/aula/blob/main/packages/aula-cloud/docs/testing-cf.md) of aula-cloud. The deploy needs these repository secrets: `APP_URL`, `MEDIA_URL`, `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `AULA_LANGUAGE`, `UPLOAD_SECRET`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`.
+Read [OPERATING.md](https://github.com/lucasavila00/aula/blob/main/packages/aula-cloud/OPERATING.md) and [testing-cf.md](https://github.com/lucasavila00/aula/blob/main/packages/aula-cloud/docs/testing-cf.md) of aula-cloud. The settings are in `.github/workflows/deploy.yml`. The deploy needs two repository secrets: `UPLOAD_SECRET` and `CLOUDFLARE_API_TOKEN`.
