@@ -1,5 +1,4 @@
-# Deploys each push to main. The Worker keeps its secrets (UPLOAD_SECRET, OIDC_CLIENT_SECRET)
-# between deploys.
+# Deploys each push to main. The Worker keeps its secret (OIDC_CLIENT_SECRET) between deploys.
 name: deploy
 on:
   push:

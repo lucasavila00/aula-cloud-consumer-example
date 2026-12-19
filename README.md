@@ -19,7 +19,7 @@ The pages of the app (the front page, the repositories, the branches) need sign-
 | `package.json`, `package-lock.json` | The dependencies: `@beff/aula-cloud` and `wrangler`. |
 | `src/index.js` | The Worker: it exports `@beff/aula-cloud`. |
 | `wrangler.jsonc` | The install: its domains, its settings (`vars`) and its Cloudflare resources. |
-| `.env.example` | The two secrets of the first deploy (`npx wrangler deploy --secrets-file .env`). Never commit `.env`. |
+| `.env.example` | The secret of the first deploy (`npx wrangler deploy --secrets-file .env`). Never commit `.env`. |
 | `.github/workflows/deploy.yml` | Runs `npx wrangler deploy` for each push to `main`. |
 | `.github/dependabot.yml` | A pull request for each release of `@beff/aula-cloud`. |
 
@@ -30,8 +30,8 @@ The pages of the app (the front page, the repositories, the branches) need sign-
 | Part | This install |
 | --- | --- |
 | The app and the media origin | `https://videos.lucasavila.com` and `https://videos-media.lucasavila.com`: the two `routes` of `wrangler.jsonc`, custom domains of the zone `lucasavila.com`. |
-| The sign-in | Cloudflare Access of the team `uvva`: one Access for SaaS application (OIDC), named `aula-cloud videos.lucasavila.com`. Its one redirect URI is `https://videos.lucasavila.com/callback`, refresh tokens are on (30 days), and its policy lets the members of the Cloudflare account sign in. `OIDC_ISSUER` and `OIDC_CLIENT_ID` in `wrangler.jsonc` are its issuer and its client ID. Refer to "Cloudflare Access" in OPERATING.md. |
-| The secrets of the Worker | `UPLOAD_SECRET` and `OIDC_CLIENT_SECRET` (the client secret of that Access application, which Access shows only when it makes the application). The Worker keeps them between deploys. To change one: `npx wrangler secret put <NAME>`. |
+| The sign-in | Cloudflare Access of the team `uvva`: one Access for SaaS application (OIDC), named `aula-cloud videos.lucasavila.com`. Its one redirect URI is `https://videos.lucasavila.com/callback`, refresh tokens are on (30 days; aula-cloud asks for the scope `offline_access`, without which Access gives none), and its policy lets the members of the Cloudflare account sign in. `OIDC_ISSUER` and `OIDC_CLIENT_ID` in `wrangler.jsonc` are its issuer and its client ID. Refer to "Cloudflare Access" in OPERATING.md. |
+| The secret of the Worker | `OIDC_CLIENT_SECRET`: the client secret of that Access application, which Access shows only when it makes the application. The Worker keeps it between deploys. To change one: `npx wrangler secret put <NAME>`. |
 | The deploy | `.github/workflows/deploy.yml` runs `npx wrangler deploy` for each push to `main`. Its one repository secret, `CLOUDFLARE_API_TOKEN`, is an account token with the permissions in "The Cloudflare account" of OPERATING.md. |
 | The data | The first deploy made the R2 bucket, the D1 database and the KV namespace (their bindings have no name). Until aula v1 they are disposable: a release can ask to delete the install and deploy it again. |
 
