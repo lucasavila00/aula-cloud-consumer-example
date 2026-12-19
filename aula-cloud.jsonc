@@ -1,0 +1,15 @@
+// The settings of the install. `npx aula-cloud wrangler` writes the Wrangler config from them.
+{
+  "$schema": "./node_modules/@beff/aula-cloud/install-schema.json",
+  // The app and the media origin: two custom domains of the Worker.
+  "app": "https://videos.lucasavila.com",
+  "media": "https://videos-media.lucasavila.com",
+  // The Cloudflare Access application "aula-cloud videos.lucasavila.com" (team uvva).
+  "issuer": "https://uvva.cloudflareaccess.com/cdn-cgi/access/sso/oidc/fa28c0ba10d159da32c80125619b3cb82a95c3f3868c582478a794c77d08d353",
+  // The client of the app at the issuer. Its secret is the secret OIDC_CLIENT_SECRET.
+  "clientId": "fa28c0ba10d159da32c80125619b3cb82a95c3f3868c582478a794c77d08d353",
+  "language": "en",
+  "visibility": "private",
+  // Workers traces: the time of each binding call and subrequest, for this demo install.
+  "traces": true,
+}
