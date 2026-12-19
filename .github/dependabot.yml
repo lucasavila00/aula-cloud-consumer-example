@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # A pull request for each release of @beff/aula-cloud. Its merge deploys the upgrade.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: "@beff/aula-cloud"
+  # The pinned commits of the actions of the deploy workflow.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
