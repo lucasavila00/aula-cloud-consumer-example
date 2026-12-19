@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: 26
       - run: npm ci
+      - run: npx aula-cloud wrangler
       - run: npx wrangler deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: 4a0e52c12656d1f05813cd6e272d791b
