@@ -19,7 +19,8 @@ jobs:
       - run: npm ci
       - run: npx aula-cloud wrangler
       - run: cat .aula-cloud/wrangler.jsonc
-      - run: node -e 'console.log(JSON.stringify({ OIDC_CLIENT_SECRET: process.env.OIDC_CLIENT_SECRET }))' > "$RUNNER_TEMP/secrets.json"
+      - run: |
+          node -e 'console.log(JSON.stringify({ OIDC_CLIENT_SECRET: process.env.OIDC_CLIENT_SECRET }))' > "$RUNNER_TEMP/secrets.json"
         env:
           OIDC_CLIENT_SECRET: ${{ secrets.OIDC_CLIENT_SECRET }}
       - run: npx wrangler deploy --secrets-file "$RUNNER_TEMP/secrets.json"
