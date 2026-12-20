@@ -1,6 +1,6 @@
 # Agent notes
 
-This repository is the aula-cloud install of videos.lucasavila.com, on Cloudflare account `4a0e52c12656d1f05813cd6e272d791b`. The `deploy` workflow deploys it on each push to `main`.
+This repository is the aula-cloud install of videos.lucasavila.com. The `deploy` workflow deploys it on each push to `main`.
 
 ## Where the secrets are
 
