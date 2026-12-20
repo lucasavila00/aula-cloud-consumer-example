@@ -11,4 +11,10 @@
   "language": "en",
   // Workers traces: the time of each binding call and subrequest, for this demo install.
   "traces": true,
+  "limits": {
+    "buildsPerPersonPerHour": 30,
+    "buildsAtOnce": 2,
+    "tokensPerPersonPerHour": 60,
+    "toolCallsPerPersonPerHour": 600,
+  },
 }
