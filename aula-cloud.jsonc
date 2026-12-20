@@ -5,9 +5,9 @@
   "app": "https://videos.lucasavila.com",
   "media": "https://videos-media.lucasavila.com",
   // The Cloudflare Access application "aula-cloud videos.lucasavila.com" (team uvva).
-  "issuer": "https://uvva.cloudflareaccess.com/cdn-cgi/access/sso/oidc/b60c828576e7a2ba7c01a44a69e3c75be07aad9301eb041e7674569e7678c29b",
+  "issuer": "https://uvva.cloudflareaccess.com/cdn-cgi/access/sso/oidc/9679fe002b03d1381d698bb91e4245d2e5b24f632975e940df75d47e3fb903d1",
   // The client of the app at the issuer. Its secret is the secret OIDC_CLIENT_SECRET.
-  "clientId": "b60c828576e7a2ba7c01a44a69e3c75be07aad9301eb041e7674569e7678c29b",
+  "clientId": "9679fe002b03d1381d698bb91e4245d2e5b24f632975e940df75d47e3fb903d1",
   "language": "en",
   // Workers traces: the time of each binding call and subrequest, for this demo install.
   "traces": true,
