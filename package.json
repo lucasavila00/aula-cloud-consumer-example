@@ -2,7 +2,7 @@
   "name": "aula-cloud-consumer-example",
   "private": true,
   "dependencies": {
-    "@beff/aula-cloud": "0.46.0",
+    "@beff/aula-cloud": "0.47.0",
     "wrangler": "4.176.0"
   },
   "type": "module"
